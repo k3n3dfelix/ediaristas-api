@@ -1,0 +1,11 @@
+Libs iniciais do projeto
+npm install --save pg@8.17.2 typeorm@0.3.7 
+npm install typeorm-naming-strategies@4.1.0 --save
+npm install bcrypt@5.0.1
+
+Gerar boilerplate/entidade
+nest g res exemplo --no-spec
+
+Criar Migration
+npm run typeorm:migrate --name=exemplos
+npm run typeorm:run
