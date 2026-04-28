@@ -6,6 +6,11 @@ import { TypeOrmConfigService } from './database/typeorm-config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsuariosModule } from './api/usuarios/usuarios.module';
 import { DiaristasModule } from './api/diaristas/diaristas.module';
+import { EnderecoModule } from './api/consulta-endereco/endereco.module';
+import { ServicosModule } from './api/servicos/servicos.module';
+import { ApiController } from './api/api.controller';
+import { HateosIndex } from './core/hateoas/hateoas.index';
+import { UrlGeneratorModule } from 'nestjs-url-generator';
 
 @Module({
   imports: [
@@ -13,8 +18,13 @@ import { DiaristasModule } from './api/diaristas/diaristas.module';
     UsuariosModule,
     CidadesAtendidasModule,
     DiaristasModule,
+    EnderecoModule,
+    ServicosModule,
+    UrlGeneratorModule.forRoot({
+      appUrl: 'http://localhost:3000',
+    }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, ApiController],
+  providers: [AppService, HateosIndex],
 })
 export class AppModule {}

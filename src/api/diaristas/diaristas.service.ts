@@ -1,4 +1,3 @@
-import { ViaCepService } from 'src/core/via-cep.service';
 import { Injectable } from '@nestjs/common';
 import { DiaristaRepository } from './diaristas.repository';
 import { DiaristaMapper } from './diarista.mapper';
@@ -6,6 +5,7 @@ import { DiaristaMapper } from './diarista.mapper';
 // import { UpdateDiaristaDto } from './dto/update-diarista.dto';
 import { EnderecoService } from '../consulta-endereco/adapters/endereco-service';
 import { DiaristaLocalidadesPagedResponse } from './dto/diaristas-localidades-paged-response.dto';
+import { DisponibilidadeResponse } from './dto/disponibilidade-response.dto';
 
 @Injectable()
 export class DiaristasService {
@@ -42,6 +42,17 @@ export class DiaristasService {
       usuarios.totalElementos,
     );
   }
+
+  async verificarDisponibilidadePorCep(cep: string) {
+    const codigoIbge = await this.buscarCodigoIbegePorCep(cep);
+    const disponibilidade =
+      await this.diaristaRepository.existsByCidadesAtendidasCodigoIbge(
+        codigoIbge,
+      );
+
+    return new DisponibilidadeResponse(disponibilidade);
+  }
+
   private async buscarCodigoIbegePorCep(cep: string) {
     return (await this.enderecoService.buscarEnderecoCep(cep)).ibge;
   }

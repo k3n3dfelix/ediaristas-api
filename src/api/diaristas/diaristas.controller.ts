@@ -11,4 +11,9 @@ export class DiaristasController {
   async buscarPorCep(@Query('cep') cep: string) {
     return this.diaristasService.buscarDiaristaPorCep(cep);
   }
+
+  @Get('/disponibilidade')
+  async verificarDisponibilidadePorCep(@Query('cep') cep: string) {
+    return this.diaristasService.verificarDisponibilidadePorCep(cep);
+  }
 }
