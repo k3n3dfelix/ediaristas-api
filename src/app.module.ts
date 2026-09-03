@@ -11,6 +11,9 @@ import { ServicosModule } from './api/servicos/servicos.module';
 import { ApiController } from './api/api.controller';
 import { HateosIndex } from './core/hateoas/hateoas.index';
 import { UrlGeneratorModule } from 'nestjs-url-generator';
+import { AuthModule } from './auth/auth.module';
+import { MeModule } from './api/me/me.module';
+import { TokensModule } from './auth/tokens/tokens.module';
 
 @Module({
   imports: [
@@ -23,6 +26,9 @@ import { UrlGeneratorModule } from 'nestjs-url-generator';
     UrlGeneratorModule.forRoot({
       appUrl: 'http://localhost:3000',
     }),
+    AuthModule,
+    MeModule,
+    TokensModule,
   ],
   controllers: [AppController, ApiController],
   providers: [AppService, HateosIndex],

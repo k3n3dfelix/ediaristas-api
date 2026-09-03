@@ -4,6 +4,9 @@ import { DiaristasController } from 'src/api/diaristas/diaristas.controller';
 import { ServicosController } from 'src/api/servicos/servicos.controller';
 import { HateoasLinks } from './hateoas.interface';
 import { HateoasBase } from './hateoas.base';
+import { AuthController } from 'src/auth/auth.controller';
+import { MeController } from 'src/api/me/me.controller';
+import { UsuariosController } from 'src/api/usuarios/usuarios.controller';
 
 @Injectable()
 export class HateosIndex extends HateoasBase {
@@ -36,6 +39,41 @@ export class HateosIndex extends HateoasBase {
       'listar_servicos',
       ServicosController,
       ServicosController.prototype.findAll,
+    );
+
+    this.adicionarLinks(
+      'POST',
+      'cadastrar_usuario',
+      UsuariosController,
+      UsuariosController.prototype.cadastrar,
+    );
+
+    this.adicionarLinks(
+      'POST',
+      'login',
+      AuthController,
+      AuthController.prototype.autenticar,
+    );
+
+    this.adicionarLinks(
+      'POST',
+      'refresh',
+      AuthController,
+      AuthController.prototype.reautenticar,
+    );
+
+    this.adicionarLinks(
+      'POST',
+      'logout',
+      AuthController,
+      AuthController.prototype.logout,
+    );
+
+    this.adicionarLinks(
+      'GET',
+      'usuario_logado',
+      MeController,
+      MeController.prototype.me,
     );
 
     return this.LINKS;
