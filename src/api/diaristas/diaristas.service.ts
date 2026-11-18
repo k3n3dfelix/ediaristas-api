@@ -46,7 +46,7 @@ export class DiaristasService {
   async verificarDisponibilidadePorCep(cep: string) {
     const codigoIbge = await this.buscarCodigoIbegePorCep(cep);
     const disponibilidade =
-      await this.diaristaRepository.existsByCidadesAtendidasCodigoIbge(
+      await this.diaristaRepository.repository.existsByCidadesAtendidasCodigoIbge(
         codigoIbge,
       );
 

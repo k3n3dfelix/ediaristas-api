@@ -20,22 +20,23 @@ export class DiaristaRepository {
         .orderBy('usuario.reputacao', 'DESC');
       const usuarios = await query.limit(pageSize).getMany();
       const count = await query.getCount();
+
       return { content: usuarios, totalElementos: count };
     },
+
+    async existsByCidadesAtendidasCodigoIbge(codigoIbge: string) {
+      const exists = await this.createQueryBuilder('usuario')
+        .leftJoinAndSelect('usuario.cidadesAtendidas', 'cidadesAtendidas')
+        .where('cidadesAtendidas.codigoIbge = :ibge', { ibge: codigoIbge })
+        .andWhere('usuario.tipoUsuario = 2')
+        .limit(1)
+        .getCount();
+
+      return exists > 0 ? true : false;
+    },
   });
-
-  async existsByCidadesAtendidasCodigoIbge(codigoIbge: string) {
-    const exists = await this.diaristaRepository
-      .createQueryBuilder('usuario')
-      .leftJoinAndSelect('usuario.cidadesAtendidas', 'cidadesAtendidas')
-      .where('cidadesAtendidas.codigoIbge = :ibge', { ibge: codigoIbge })
-      .andWhere('usuario.tipoUsuario = 2')
-      .limit(1)
-      .getCount();
-
-    return exists > 0 ? true : false;
-  }
 }
+
 export interface PagedQuery<T> {
   content: T[];
   totalElementos: number;
