@@ -18,7 +18,6 @@ export class DiariasService {
     private diariaMapper: DiariaMapper,
     private validatorDiaria: ValidatorDiaria,
   ) {}
-
   async cadastrar(
     diariaRequestDto: DiariaRequestDto,
     usuarioLogado: UsuarioApi,
@@ -49,7 +48,9 @@ export class DiariasService {
         servico,
       );
 
-    return this.diariaMapper.toDiariaResponseDto(diariaCadastrada);
+    const diariaDto = this.diariaMapper.toDiariaResponseDto(diariaCadastrada);
+
+    return { diariaDto: diariaDto, diaria: diariaCadastrada };
   }
 
   private calcularComissao(

@@ -4,6 +4,6 @@ import { MeController } from './me.controller';
 
 @Module({
   controllers: [MeController],
-  providers: [MeService]
+  providers: [MeService],
 })
 export class MeModule {}

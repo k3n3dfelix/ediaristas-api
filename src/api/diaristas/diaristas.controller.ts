@@ -7,12 +7,12 @@ import { DiaristasService } from './diaristas.service';
 export class DiaristasController {
   constructor(private readonly diaristasService: DiaristasService) {}
 
-  @Get('/localidades')
+  @Get('localidades')
   async buscarPorCep(@Query('cep') cep: string) {
     return this.diaristasService.buscarDiaristaPorCep(cep);
   }
 
-  @Get('/disponibilidade')
+  @Get('disponibilidade')
   async verificarDisponibilidadePorCep(@Query('cep') cep: string) {
     return this.diaristasService.verificarDisponibilidadePorCep(cep);
   }

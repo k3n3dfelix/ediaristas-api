@@ -14,6 +14,7 @@ import {
 } from 'typeorm';
 
 import * as bcrypt from 'bcrypt';
+import { Expose } from 'class-transformer';
 
 @Entity()
 export class UsuarioApi {
@@ -21,6 +22,7 @@ export class UsuarioApi {
   id: number;
 
   @Column({ nullable: false })
+  @Expose({ name: 'nome_completo' })
   nomeCompleto: string;
 
   @Column({ nullable: false, unique: true })
@@ -30,6 +32,7 @@ export class UsuarioApi {
   senha: string;
 
   @Column({ nullable: false })
+  @Expose({ name: 'tipo_usuario' })
   tipoUsuario: number;
 
   @Column({ nullable: true, unique: true })
@@ -45,6 +48,7 @@ export class UsuarioApi {
   reputacao: number;
 
   @Column({ nullable: true, unique: true })
+  @Expose({ name: 'chave_pix' })
   chavePix: string;
 
   @OneToOne(() => Foto, {
